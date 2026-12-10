@@ -187,11 +187,6 @@ En Colab, con solo 2 núcleos, pandas termina antes que Spark con este volumen d
 contrario. No corrimos pandas con ×4 ni ×8 porque su consumo de memoria crece con el tamaño de los datos: con ×2 ya
 usaba 4.040 MB más en Colab, que tiene 12,7 GB en total.
 
-## Problemas que encontramos al pasar a Databricks
-
-- En serverless (Spark Connect), `toPandas()` deja las métricas del plan (`PlanMetrics`) guardadas en `pdf.attrs`, y
-  eso hace que pandas falle al escribir Parquet. Lo resolvimos con una función, `a_pandas()`, que vacía `attrs`.
-- El cómputo serverless no trae `plotly`, así que la primera celda del notebook es `%pip install -q plotly psutil`.
 
 ## Archivos de resultados
 
