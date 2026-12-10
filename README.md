@@ -61,13 +61,10 @@ métricas.
 
 ### Opción B: Databricks Free Edition
 
-Los pasos con capturas de pantalla están en [GUIA_DATABRICKS_PASO_A_PASO.md](GUIA_DATABRICKS_PASO_A_PASO.md). En
-resumen:
-
 1. En Catalog > workspace > default, cree un volumen llamado `llamadas123` (Create > Volume).
 2. Suba `Llamadas.zip` con la opción Upload to this volume.
 3. Importe el `.ipynb` desde Workspace > Home > ⋮ > Import.
-4. Conecte el notebook a Serverless y ejecute Run all. No hay que instalar PySpark porque Databricks ya lo trae.
+4. Conecte el notebook a Serverless y ejecute Run all. No hay que instalar PySpark porque Databricks ya lo tiene instalado.
 
 Usamos Free Edition porque Databricks retiró la Community Edition el 1 de enero de 2026. Free Edition solo ofrece
 cómputo serverless y los datos se guardan en volúmenes de Unity Catalog.
