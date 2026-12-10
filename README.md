@@ -146,6 +146,9 @@ Ejecución completa de los 87 archivos mensuales, con la capa Oro, el resumen po
 
 ![Ejecución completa en Databricks Free Edition](evidencias/databricks_ejecucion.png)
 
+<img width="1629" height="734" alt="databricks_ejecucion png" src="https://github.com/user-attachments/assets/c4978ee4-60f0-41c3-9537-7969ddb2e37f" />
+
+
 Plan físico de la capa Plata. Los 5 joins aparecen como `PhotonBroadcastHashJoin` y no hay ningún `SortMergeJoin`:
 
 ![Plan físico con broadcast en Databricks](evidencias/databricks_plan_broadcast.png)
