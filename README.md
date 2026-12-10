@@ -136,6 +136,17 @@ Para que el mismo código corriera en Databricks serverless, que funciona sobre 
 DataFrames: nada de RDD, nada de `sparkContext` en Databricks y nada de `cache()`. Para guardar de qué archivo viene
 cada fila usamos `_metadata.file_path`, que es compatible con Unity Catalog, en lugar de `input_file_name()`.
 
+### 8. Evidencias DashBoard
+
+El table se creo sobre Databricks Apps, este es el enlace:
+
+https://dashboard-llamadas123-7474657124718764.aws.databricksapps.com/
+
+<img width="1867" height="847" alt="image" src="https://github.com/user-attachments/assets/55dd7424-290d-47bf-8f71-293e26c2fbf6" />
+
+
+
+
 ## Ejecución en Databricks
 
 Corrimos el pipeline completo en Databricks Free Edition, con cómputo serverless y tablas Delta guardadas en un volumen
@@ -155,6 +166,7 @@ Plan físico de la capa Plata. Los 5 joins aparecen como `PhotonBroadcastHashJoi
 Capa Oro mostrada con `display()` y el gráfico de evolución diaria:
 
 <img width="1431" height="762" alt="SALIDA_6 1" src="https://github.com/user-attachments/assets/0dbae86e-a29c-4502-9d36-3cea7e6a1408" />
+<img width="1896" height="798" alt="image" src="https://github.com/user-attachments/assets/e527a365-cb12-4d2f-a600-960af32b744b" />
 
 
 ## Resultados
