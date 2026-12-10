@@ -144,18 +144,18 @@ de Unity Catalog. Los conteos dieron exactamente igual que en Colab: 1.090.754 f
 
 Ejecución completa de los 87 archivos mensuales, con la capa Oro, el resumen por etapa y la calidad por año:
 
-![Ejecución completa en Databricks Free Edition](evidencias/databricks_ejecucion.png)
 
 <img width="1629" height="734" alt="databricks_ejecucion png" src="https://github.com/user-attachments/assets/c4978ee4-60f0-41c3-9537-7969ddb2e37f" />
 
 
 Plan físico de la capa Plata. Los 5 joins aparecen como `PhotonBroadcastHashJoin` y no hay ningún `SortMergeJoin`:
 
-![Plan físico con broadcast en Databricks](evidencias/databricks_plan_broadcast.png)
+<img width="1373" height="501" alt="SALIDA_3 1" src="https://github.com/user-attachments/assets/ed9617e2-f5f9-4d71-b3f2-f6e7d8f6acd3" />
 
 Capa Oro mostrada con `display()` y el gráfico de evolución diaria:
 
-![Gráficos de la capa Oro en Databricks](evidencias/databricks_graficos.png)
+<img width="1431" height="762" alt="SALIDA_6 1" src="https://github.com/user-attachments/assets/0dbae86e-a29c-4502-9d36-3cea7e6a1408" />
+
 
 ## Resultados
 
