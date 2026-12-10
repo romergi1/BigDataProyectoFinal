@@ -1,0 +1,3 @@
+shuffle_partitions,segundos,pico_memoria_mb,incremento_memoria_mb,entorno
+8,0.52,834.4,0.0,Databricks
+200,0.53,834.5,0.0,Databricks

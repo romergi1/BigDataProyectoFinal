@@ -1,0 +1,4 @@
+particionamiento,segundos_escritura,archivos,tamano_mb,segundos_consulta_un_mes,segundos_consulta_completa,entorno
+sin_particion,4.59,1,22.77,0.42,0.41,Databricks
+anio,2.38,8,22.33,0.4,0.4,Databricks
+anio_mes,4.66,87,22.73,0.38,0.39,Databricks

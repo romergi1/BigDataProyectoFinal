@@ -1,0 +1,334 @@
+== Physical Plan ==
+AdaptiveSparkPlan (64)
++- == Initial Plan ==
+   PhotonResultStage (63)
+   +- PhotonColumnarToRow (62)
+      +- PhotonGroupingAgg (61)
+         +- PhotonShuffleExchangeSource (60)
+            +- PhotonShuffleMapStage (59)
+               +- PhotonShuffleExchangeSink (58)
+                  +- PhotonGroupingAgg (57)
+                     +- PhotonProject (56)
+                        +- PhotonProject (55)
+                           +- PhotonProject (54)
+                              +- PhotonProject (53)
+                                 +- PhotonBroadcastHashJoin LeftOuter (52)
+                                    :- PhotonProject (46)
+                                    :  +- PhotonBroadcastHashJoin LeftOuter (45)
+                                    :     :- PhotonProject (23)
+                                    :     :  +- PhotonBroadcastHashJoin LeftOuter (22)
+                                    :     :     :- PhotonProject (16)
+                                    :     :     :  +- PhotonBroadcastHashJoin LeftOuter (15)
+                                    :     :     :     :- PhotonProject (9)
+                                    :     :     :     :  +- PhotonBroadcastHashJoin LeftOuter (8)
+                                    :     :     :     :     :- PhotonProject (2)
+                                    :     :     :     :     :  +- PhotonScan parquet  (1)
+                                    :     :     :     :     +- PhotonShuffleExchangeSource (7)
+                                    :     :     :     :        +- PhotonShuffleMapStage (6)
+                                    :     :     :     :           +- PhotonShuffleExchangeSink (5)
+                                    :     :     :     :              +- PhotonRowToColumnar (4)
+                                    :     :     :     :                 +- LocalTableScan (3)
+                                    :     :     :     +- PhotonShuffleExchangeSource (14)
+                                    :     :     :        +- PhotonShuffleMapStage (13)
+                                    :     :     :           +- PhotonShuffleExchangeSink (12)
+                                    :     :     :              +- PhotonRowToColumnar (11)
+                                    :     :     :                 +- LocalTableScan (10)
+                                    :     :     +- PhotonShuffleExchangeSource (21)
+                                    :     :        +- PhotonShuffleMapStage (20)
+                                    :     :           +- PhotonShuffleExchangeSink (19)
+                                    :     :              +- PhotonRowToColumnar (18)
+                                    :     :                 +- LocalTableScan (17)
+                                    :     +- PhotonShuffleExchangeSource (44)
+                                    :        +- PhotonShuffleMapStage (43)
+                                    :           +- PhotonShuffleExchangeSink (42)
+                                    :              +- PhotonProject (41)
+                                    :                 +- PhotonFilter (40)
+                                    :                    +- PhotonWindow (39)
+                                    :                       +- PhotonTopK (38)
+                                    :                          +- PhotonShuffleExchangeSource (37)
+                                    :                             +- PhotonShuffleMapStage (36)
+                                    :                                +- PhotonShuffleExchangeSink (35)
+                                    :                                   +- PhotonProject (34)
+                                    :                                      +- PhotonFilter (33)
+                                    :                                         +- PhotonWindow (32)
+                                    :                                            +- PhotonTopK (31)
+                                    :                                               +- PhotonGroupingAgg (30)
+                                    :                                                  +- PhotonShuffleExchangeSource (29)
+                                    :                                                     +- PhotonShuffleMapStage (28)
+                                    :                                                        +- PhotonShuffleExchangeSink (27)
+                                    :                                                           +- PhotonGroupingAgg (26)
+                                    :                                                              +- PhotonProject (25)
+                                    :                                                                 +- PhotonScan parquet  (24)
+                                    +- PhotonShuffleExchangeSource (51)
+                                       +- PhotonShuffleMapStage (50)
+                                          +- PhotonShuffleExchangeSink (49)
+                                             +- PhotonRowToColumnar (48)
+                                                +- LocalTableScan (47)
+
+
+(1) PhotonScan parquet 
+Output [18]: [numero_incidente#13283, fecha_incidente#13284, fecha_inicio_desplazamiento#13285, fecha_despacho#13286, codigo_localidad#13287, localidad#13288, edad#13289, unidad#13290, genero#13291, red#13292, tipo_incidente#13294, prioridad#13295, recepcion#13296, clasificacion_final#13298, archivo_origen#13300, mes#13303, periodo#13304, anio#13302]
+Location: PreparedDeltaFileIndex [dbfs:/Volumes/workspace/default/llamadas123/bronze/llamadas]
+ReadSchema: struct<numero_incidente:string,fecha_incidente:string,fecha_inicio_desplazamiento:string,fecha_despacho:string,codigo_localidad:string,localidad:string,edad:string,unidad:string,genero:string,red:string,tipo_incidente:string,prioridad:string,recepcion:string,clasificacion_final:string,archivo_origen:string,mes:int,periodo:string>
+
+(2) PhotonProject
+Input [18]: [numero_incidente#13283, fecha_incidente#13284, fecha_inicio_desplazamiento#13285, fecha_despacho#13286, codigo_localidad#13287, localidad#13288, edad#13289, unidad#13290, genero#13291, red#13292, tipo_incidente#13294, prioridad#13295, recepcion#13296, clasificacion_final#13298, archivo_origen#13300, mes#13303, periodo#13304, anio#13302]
+Arguments: [CASE WHEN upper(trim(regexp_replace(numero_incidente#13283, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(numero_incidente#13283, \s+,  , 1), None) END AS numero_incidente#13306, coalesce(gettimestamp(regexp_replace(coalesce(CASE WHEN upper(trim(regexp_replace(fecha_inicio_desplazamiento#13285, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(fecha_inicio_desplazamiento#13285, \s+,  , 1), None) END, CASE WHEN upper(trim(regexp_replace(fecha_despacho#13286, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(fecha_despacho#13286, \s+,  , 1), None) END, CASE WHEN upper(trim(regexp_replace(fecha_incidente#13284, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(fecha_incidente#13284, \s+,  , 1), None) END), ^(\d{4})-?(\d{2})[- ](\d{2}), $1-$2-$3, 1), yyyy-MM-dd HH:mm:ss, TimestampType, try_to_timestamp, Some(Etc/UTC), false), gettimestamp(regexp_replace(coalesce(CASE WHEN upper(trim(regexp_replace(fecha_inicio_desplazamiento#13285, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(fecha_inicio_desplazamiento#13285, \s+,  , 1), None) END, CASE WHEN upper(trim(regexp_replace(fecha_despacho#13286, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(fecha_despacho#13286, \s+,  , 1), None) END, CASE WHEN upper(trim(regexp_replace(fecha_incidente#13284, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(fecha_incidente#13284, \s+,  , 1), None) END), ^(\d{4})-?(\d{2})[- ](\d{2}), $1-$2-$3, 1), yyyy-MM-dd H:mm:ss, TimestampType, try_to_timestamp, Some(Etc/UTC), false), gettimestamp(regexp_replace(coalesce(CASE WHEN upper(trim(regexp_replace(fecha_inicio_desplazamiento#13285, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(fecha_inicio_desplazamiento#13285, \s+,  , 1), None) END, CASE WHEN upper(trim(regexp_replace(fecha_despacho#13286, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(fecha_despacho#13286, \s+,  , 1), None) END, CASE WHEN upper(trim(regexp_replace(fecha_incidente#13284, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(fecha_incidente#13284, \s+,  , 1), None) END), ^(\d{4})-?(\d{2})[- ](\d{2}), $1-$2-$3, 1), yyyy-MM-dd HH:mm, TimestampType, try_to_timestamp, Some(Etc/UTC), false), gettimestamp(regexp_replace(coalesce(CASE WHEN upper(trim(regexp_replace(fecha_inicio_desplazamiento#13285, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(fecha_inicio_desplazamiento#13285, \s+,  , 1), None) END, CASE WHEN upper(trim(regexp_replace(fecha_despacho#13286, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(fecha_despacho#13286, \s+,  , 1), None) END, CASE WHEN upper(trim(regexp_replace(fecha_incidente#13284, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(fecha_incidente#13284, \s+,  , 1), None) END), ^(\d{4})-?(\d{2})[- ](\d{2}), $1-$2-$3, 1), d/M/yyyy H:mm:ss, TimestampType, try_to_timestamp, Some(Etc/UTC), false), gettimestamp(regexp_replace(coalesce(CASE WHEN upper(trim(regexp_replace(fecha_inicio_desplazamiento#13285, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(fecha_inicio_desplazamiento#13285, \s+,  , 1), None) END, CASE WHEN upper(trim(regexp_replace(fecha_despacho#13286, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(fecha_despacho#13286, \s+,  , 1), None) END, CASE WHEN upper(trim(regexp_replace(fecha_incidente#13284, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(fecha_incidente#13284, \s+,  , 1), None) END), ^(\d{4})-?(\d{2})[- ](\d{2}), $1-$2-$3, 1), d/M/yyyy H:mm, TimestampType, try_to_timestamp, Some(Etc/UTC), false), gettimestamp(regexp_replace(coalesce(CASE WHEN upper(trim(regexp_replace(fecha_inicio_desplazamiento#13285, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(fecha_inicio_desplazamiento#13285, \s+,  , 1), None) END, CASE WHEN upper(trim(regexp_replace(fecha_despacho#13286, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(fecha_despacho#13286, \s+,  , 1), None) END, CASE WHEN upper(trim(regexp_replace(fecha_incidente#13284, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(fecha_incidente#13284, \s+,  , 1), None) END), ^(\d{4})-?(\d{2})[- ](\d{2}), $1-$2-$3, 1), yyyy-MM-dd, TimestampType, try_to_timestamp, Some(Etc/UTC), false)) AS fecha_evento#13307, coalesce(gettimestamp(regexp_replace(CASE WHEN upper(trim(regexp_replace(recepcion#13296, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(recepcion#13296, \s+,  , 1), None) END, ^(\d{4})-?(\d{2})[- ](\d{2}), $1-$2-$3, 1), yyyy-MM-dd HH:mm:ss, TimestampType, try_to_timestamp, Some(Etc/UTC), false), gettimestamp(regexp_replace(CASE WHEN upper(trim(regexp_replace(recepcion#13296, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(recepcion#13296, \s+,  , 1), None) END, ^(\d{4})-?(\d{2})[- ](\d{2}), $1-$2-$3, 1), yyyy-MM-dd H:mm:ss, TimestampType, try_to_timestamp, Some(Etc/UTC), false), gettimestamp(regexp_replace(CASE WHEN upper(trim(regexp_replace(recepcion#13296, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(recepcion#13296, \s+,  , 1), None) END, ^(\d{4})-?(\d{2})[- ](\d{2}), $1-$2-$3, 1), yyyy-MM-dd HH:mm, TimestampType, try_to_timestamp, Some(Etc/UTC), false), gettimestamp(regexp_replace(CASE WHEN upper(trim(regexp_replace(recepcion#13296, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(recepcion#13296, \s+,  , 1), None) END, ^(\d{4})-?(\d{2})[- ](\d{2}), $1-$2-$3, 1), d/M/yyyy H:mm:ss, TimestampType, try_to_timestamp, Some(Etc/UTC), false), gettimestamp(regexp_replace(CASE WHEN upper(trim(regexp_replace(recepcion#13296, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(recepcion#13296, \s+,  , 1), None) END, ^(\d{4})-?(\d{2})[- ](\d{2}), $1-$2-$3, 1), d/M/yyyy H:mm, TimestampType, try_to_timestamp, Some(Etc/UTC), false), gettimestamp(regexp_replace(CASE WHEN upper(trim(regexp_replace(recepcion#13296, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(recepcion#13296, \s+,  , 1), None) END, ^(\d{4})-?(\d{2})[- ](\d{2}), $1-$2-$3, 1), yyyy-MM-dd, TimestampType, try_to_timestamp, Some(Etc/UTC), false)) AS fecha_recepcion#13308, try_cast(codigo_localidad#13287 as int) AS cod_loc#13309, trim(regexp_replace(translate(CASE WHEN upper(trim(regexp_replace(localidad#13288, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE upper(trim(regexp_replace(localidad#13288, \s+,  , 1), None)) END, ÁÉÍÓÚÜÑ, AEIOUUN), \s+,  , 1), None) AS clave_loc#13310, CASE WHEN isnotnull(trim(regexp_replace(translate(CASE WHEN upper(trim(regexp_replace(unidad#13290, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE upper(trim(regexp_replace(unidad#13290, \s+,  , 1), None)) END, ÁÉÍÓÚÜÑ, AEIOUUN), \s+,  , 1), None)) THEN try_cast(edad#13289 as int) END AS edad#13311, CASE WHEN StartsWith(trim(regexp_replace(translate(CASE WHEN upper(trim(regexp_replace(unidad#13290, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE upper(trim(regexp_replace(unidad#13290, \s+,  , 1), None)) END, ÁÉÍÓÚÜÑ, AEIOUUN), \s+,  , 1), None), A) THEN AÑOS WHEN StartsWith(trim(regexp_replace(translate(CASE WHEN upper(trim(regexp_replace(unidad#13290, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE upper(trim(regexp_replace(unidad#13290, \s+,  , 1), None)) END, ÁÉÍÓÚÜÑ, AEIOUUN), \s+,  , 1), None), M) THEN MESES WHEN StartsWith(trim(regexp_replace(translate(CASE WHEN upper(trim(regexp_replace(unidad#13290, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE upper(trim(regexp_replace(unidad#13290, \s+,  , 1), None)) END, ÁÉÍÓÚÜÑ, AEIOUUN), \s+,  , 1), None), D) THEN DIAS WHEN StartsWith(trim(regexp_replace(translate(CASE WHEN upper(trim(regexp_replace(unidad#13290, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE upper(trim(regexp_replace(unidad#13290, \s+,  , 1), None)) END, ÁÉÍÓÚÜÑ, AEIOUUN), \s+,  , 1), None), H) THEN HORAS END AS unidad_edad#13312, CASE WHEN (upper(ephemeralsubstring(CASE WHEN upper(trim(regexp_replace(genero#13291, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(genero#13291, \s+,  , 1), None) END, 1, 1)) = M) THEN MASCULINO WHEN (upper(ephemeralsubstring(CASE WHEN upper(trim(regexp_replace(genero#13291, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(genero#13291, \s+,  , 1), None) END, 1, 1)) = F) THEN FEMENINO END AS genero#13313, trim(regexp_replace(translate(CASE WHEN upper(trim(regexp_replace(red#13292, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE upper(trim(regexp_replace(red#13292, \s+,  , 1), None)) END, ÁÉÍÓÚÜÑ, AEIOUUN), \s+,  , 1), None) AS red#13314, CASE WHEN upper(trim(regexp_replace(tipo_incidente#13294, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(tipo_incidente#13294, \s+,  , 1), None) END AS tipo_incidente_original#13315, regexp_replace(trim(regexp_replace(translate(CASE WHEN upper(trim(regexp_replace(tipo_incidente#13294, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE upper(trim(regexp_replace(tipo_incidente#13294, \s+,  , 1), None)) END, ÁÉÍÓÚÜÑ, AEIOUUN), \s+,  , 1), None), ^[A-Z0-9]{2,12}\s*-\s+, , 1) AS tipo_txt#13316, CASE WHEN upper(trim(regexp_replace(prioridad#13295, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE trim(regexp_replace(prioridad#13295, \s+,  , 1), None) END AS prioridad_original#13317, CASE WHEN (trim(regexp_replace(translate(CASE WHEN upper(trim(regexp_replace(prioridad#13295, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE upper(trim(regexp_replace(prioridad#13295, \s+,  , 1), None)) END, ÁÉÍÓÚÜÑ, AEIOUUN), \s+,  , 1), None) = CRITCA) THEN CRITICA WHEN (trim(regexp_replace(translate(CASE WHEN upper(trim(regexp_replace(prioridad#13295, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE upper(trim(regexp_replace(prioridad#13295, \s+,  , 1), None)) END, ÁÉÍÓÚÜÑ, AEIOUUN), \s+,  , 1), None) = BAJO) THEN BAJA ELSE trim(regexp_replace(translate(CASE WHEN upper(trim(regexp_replace(prioridad#13295, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE upper(trim(regexp_replace(prioridad#13295, \s+,  , 1), None)) END, ÁÉÍÓÚÜÑ, AEIOUUN), \s+,  , 1), None) END AS prioridad#13318, trim(regexp_replace(translate(CASE WHEN upper(trim(regexp_replace(clasificacion_final#13298, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE upper(trim(regexp_replace(clasificacion_final#13298, \s+,  , 1), None)) END, ÁÉÍÓÚÜÑ, AEIOUUN), \s+,  , 1), None) AS clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, archivo_origen#13300]
+
+(3) LocalTableScan
+Output [2]: [cod_loc#12522, localidad_oficial#12523]
+Arguments: [cod_loc#12522, localidad_oficial#12523]
+
+(4) PhotonRowToColumnar
+Input [2]: [cod_loc#12522, localidad_oficial#12523]
+
+(5) PhotonShuffleExchangeSink
+Input [2]: [cod_loc#12522, localidad_oficial#12523]
+Arguments: SinglePartition
+
+(6) PhotonShuffleMapStage
+Input [2]: [cod_loc#12522, localidad_oficial#12523]
+Arguments: EXECUTOR_BROADCAST, [id=#10729]
+
+(7) PhotonShuffleExchangeSource
+Input [2]: [cod_loc#12522, localidad_oficial#12523]
+Arguments: false
+
+(8) PhotonBroadcastHashJoin
+Left keys [1]: [cod_loc#13309]
+Right keys [1]: [cod_loc#12522]
+Join type: LeftOuter
+Join condition: None
+
+(9) PhotonProject
+Input [20]: [numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, cod_loc#13309, clave_loc#13310, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, tipo_txt#13316, prioridad_original#13317, prioridad#13318, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, archivo_origen#13300, cod_loc#12522, localidad_oficial#12523]
+Arguments: [cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, clave_loc#13310, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, tipo_txt#13316, prioridad_original#13317, prioridad#13318, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, archivo_origen#13300, localidad_oficial#12523]
+
+(10) LocalTableScan
+Output [2]: [clave_loc#13253, localidad_por_nombre#13254]
+Arguments: [clave_loc#13253, localidad_por_nombre#13254]
+
+(11) PhotonRowToColumnar
+Input [2]: [clave_loc#13253, localidad_por_nombre#13254]
+
+(12) PhotonShuffleExchangeSink
+Input [2]: [clave_loc#13253, localidad_por_nombre#13254]
+Arguments: SinglePartition
+
+(13) PhotonShuffleMapStage
+Input [2]: [clave_loc#13253, localidad_por_nombre#13254]
+Arguments: EXECUTOR_BROADCAST, [id=#10738]
+
+(14) PhotonShuffleExchangeSource
+Input [2]: [clave_loc#13253, localidad_por_nombre#13254]
+Arguments: false
+
+(15) PhotonBroadcastHashJoin
+Left keys [1]: [clave_loc#13310]
+Right keys [1]: [clave_loc#13253]
+Join type: LeftOuter
+Join condition: None
+
+(16) PhotonProject
+Input [21]: [cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, clave_loc#13310, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, tipo_txt#13316, prioridad_original#13317, prioridad#13318, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, archivo_origen#13300, localidad_oficial#12523, clave_loc#13253, localidad_por_nombre#13254]
+Arguments: [clave_loc#13310, cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, tipo_txt#13316, prioridad_original#13317, prioridad#13318, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, archivo_origen#13300, localidad_oficial#12523, localidad_por_nombre#13254]
+
+(17) LocalTableScan
+Output [2]: [prioridad#13266, nivel_prioridad#13267]
+Arguments: [prioridad#13266, nivel_prioridad#13267]
+
+(18) PhotonRowToColumnar
+Input [2]: [prioridad#13266, nivel_prioridad#13267]
+
+(19) PhotonShuffleExchangeSink
+Input [2]: [prioridad#13266, nivel_prioridad#13267]
+Arguments: SinglePartition
+
+(20) PhotonShuffleMapStage
+Input [2]: [prioridad#13266, nivel_prioridad#13267]
+Arguments: EXECUTOR_BROADCAST, [id=#10747]
+
+(21) PhotonShuffleExchangeSource
+Input [2]: [prioridad#13266, nivel_prioridad#13267]
+Arguments: false
+
+(22) PhotonBroadcastHashJoin
+Left keys [1]: [prioridad#13318]
+Right keys [1]: [prioridad#13266]
+Join type: LeftOuter
+Join condition: None
+
+(23) PhotonProject
+Input [22]: [clave_loc#13310, cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, tipo_txt#13316, prioridad_original#13317, prioridad#13318, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, archivo_origen#13300, localidad_oficial#12523, localidad_por_nombre#13254, prioridad#13266, nivel_prioridad#13267]
+Arguments: [prioridad#13318, clave_loc#13310, cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, tipo_txt#13316, prioridad_original#13317, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, archivo_origen#13300, localidad_oficial#12523, localidad_por_nombre#13254, nivel_prioridad#13267]
+
+(24) PhotonScan parquet 
+Output [3]: [codigo_tipo_incidente#13341, tipo_incidente#13342, anio#13350]
+Location: PreparedDeltaFileIndex [dbfs:/Volumes/workspace/default/llamadas123/bronze/llamadas]
+ReadSchema: struct<codigo_tipo_incidente:string,tipo_incidente:string>
+RequiredDataFilters: [isnotnull(codigo_tipo_incidente#13341), isnotnull(trim(regexp_replace(translate(CASE WHEN upper(trim(regexp_replace(tipo_incidente#13342, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE upper(trim(regexp_replace(tipo_incidente#13342, \s+,  , 1), None)) END, ÁÉÍÓÚÜÑ, AEIOUUN), \s+,  , 1), None)), NOT RLIKE(trim(regexp_replace(translate(CASE WHEN upper(trim(regexp_replace(tipo_incidente#13342, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE upper(trim(regexp_replace(tipo_incidente#13342, \s+,  , 1), None)) END, ÁÉÍÓÚÜÑ, AEIOUUN), \s+,  , 1), None), ^[0-9]+$), isnotnull(trim(codigo_tipo_incidente#13341, None))]
+
+(25) PhotonProject
+Input [3]: [codigo_tipo_incidente#13341, tipo_incidente#13342, anio#13350]
+Arguments: [trim(codigo_tipo_incidente#13341, None) AS cod_tipo#13320, trim(regexp_replace(translate(CASE WHEN upper(trim(regexp_replace(tipo_incidente#13342, \s+,  , 1), None)) INSET , #N/D, 0000-00-00, 0000-00-00 00:00:00, N/A, NA, NONE, NULL, S/D, SIN/DATO, SIN_D, SIN_DATO THEN null ELSE upper(trim(regexp_replace(tipo_incidente#13342, \s+,  , 1), None)) END, ÁÉÍÓÚÜÑ, AEIOUUN), \s+,  , 1), None) AS nombre_tipo#13321]
+
+(26) PhotonGroupingAgg
+Input [2]: [cod_tipo#13320, nombre_tipo#13321]
+Arguments: [cod_tipo#13320, nombre_tipo#13321], [partial_count(1) AS count#13392L], [count#13391L], [cod_tipo#13320, nombre_tipo#13321, count#13392L], false
+
+(27) PhotonShuffleExchangeSink
+Input [3]: [cod_tipo#13320, nombre_tipo#13321, count#13392L]
+Arguments: hashpartitioning(cod_tipo#13320, nombre_tipo#13321, 8)
+
+(28) PhotonShuffleMapStage
+Input [3]: [cod_tipo#13320, nombre_tipo#13321, count#13392L]
+Arguments: ENSURE_REQUIREMENTS, [id=#10760]
+
+(29) PhotonShuffleExchangeSource
+Input [3]: [cod_tipo#13320, nombre_tipo#13321, count#13392L]
+Arguments: false
+
+(30) PhotonGroupingAgg
+Input [3]: [cod_tipo#13320, nombre_tipo#13321, count#13392L]
+Arguments: [cod_tipo#13320, nombre_tipo#13321], [finalmerge_count(merge count#13392L) AS count(1)#13323L], [count(1)#13323L], [cod_tipo#13320, nombre_tipo#13321, count(1)#13323L AS count#13322L], true
+
+(31) PhotonTopK
+Input [3]: [cod_tipo#13320, nombre_tipo#13321, count#13322L]
+Arguments: 1, false, false, [cod_tipo#13320 ASC NULLS FIRST, count#13322L DESC NULLS LAST, nombre_tipo#13321 ASC NULLS FIRST], 1
+
+(32) PhotonWindow
+Input [3]: [cod_tipo#13320, nombre_tipo#13321, count#13322L]
+Arguments: [cod_tipo#13320, nombre_tipo#13321, count#13322L, row_number() windowspecdefinition(cod_tipo#13320, count#13322L DESC NULLS LAST, nombre_tipo#13321 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS _local_row_number#13393]
+
+(33) PhotonFilter
+Input [4]: [cod_tipo#13320, nombre_tipo#13321, count#13322L, _local_row_number#13393]
+Arguments: (_local_row_number#13393 <= 1)
+
+(34) PhotonProject
+Input [4]: [cod_tipo#13320, nombre_tipo#13321, count#13322L, _local_row_number#13393]
+Arguments: [cod_tipo#13320, nombre_tipo#13321, count#13322L]
+
+(35) PhotonShuffleExchangeSink
+Input [3]: [cod_tipo#13320, nombre_tipo#13321, count#13322L]
+Arguments: hashpartitioning(cod_tipo#13320, 8)
+
+(36) PhotonShuffleMapStage
+Input [3]: [cod_tipo#13320, nombre_tipo#13321, count#13322L]
+Arguments: ENSURE_REQUIREMENTS, [id=#10837]
+
+(37) PhotonShuffleExchangeSource
+Input [3]: [cod_tipo#13320, nombre_tipo#13321, count#13322L]
+Arguments: false
+
+(38) PhotonTopK
+Input [3]: [cod_tipo#13320, nombre_tipo#13321, count#13322L]
+Arguments: 1, false, false, [cod_tipo#13320 ASC NULLS FIRST, count#13322L DESC NULLS LAST, nombre_tipo#13321 ASC NULLS FIRST], 1
+
+(39) PhotonWindow
+Input [3]: [cod_tipo#13320, nombre_tipo#13321, count#13322L]
+Arguments: [cod_tipo#13320, nombre_tipo#13321, row_number() windowspecdefinition(cod_tipo#13320, count#13322L DESC NULLS LAST, nombre_tipo#13321 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS r#13327]
+
+(40) PhotonFilter
+Input [3]: [cod_tipo#13320, nombre_tipo#13321, r#13327]
+Arguments: (r#13327 = 1)
+
+(41) PhotonProject
+Input [3]: [cod_tipo#13320, nombre_tipo#13321, r#13327]
+Arguments: [cod_tipo#13320, nombre_tipo#13321]
+
+(42) PhotonShuffleExchangeSink
+Input [2]: [cod_tipo#13320, nombre_tipo#13321]
+Arguments: SinglePartition
+
+(43) PhotonShuffleMapStage
+Input [2]: [cod_tipo#13320, nombre_tipo#13321]
+Arguments: EXECUTOR_BROADCAST, [id=#10844]
+
+(44) PhotonShuffleExchangeSource
+Input [2]: [cod_tipo#13320, nombre_tipo#13321]
+Arguments: false
+
+(45) PhotonBroadcastHashJoin
+Left keys [1]: [tipo_txt#13316]
+Right keys [1]: [cod_tipo#13320]
+Join type: LeftOuter
+Join condition: None
+
+(46) PhotonProject
+Input [23]: [prioridad#13318, clave_loc#13310, cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, tipo_txt#13316, prioridad_original#13317, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, archivo_origen#13300, localidad_oficial#12523, localidad_por_nombre#13254, nivel_prioridad#13267, cod_tipo#13320, nombre_tipo#13321]
+Arguments: [prioridad#13318, clave_loc#13310, cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, coalesce(nombre_tipo#13321, tipo_txt#13316) AS tipo_txt#13357, prioridad_original#13317, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, archivo_origen#13300, localidad_oficial#12523, localidad_por_nombre#13254, nivel_prioridad#13267]
+
+(47) LocalTableScan
+Output [2]: [tipo_variante#13277, tipo_homologado#13278]
+Arguments: [tipo_variante#13277, tipo_homologado#13278]
+
+(48) PhotonRowToColumnar
+Input [2]: [tipo_variante#13277, tipo_homologado#13278]
+
+(49) PhotonShuffleExchangeSink
+Input [2]: [tipo_variante#13277, tipo_homologado#13278]
+Arguments: SinglePartition
+
+(50) PhotonShuffleMapStage
+Input [2]: [tipo_variante#13277, tipo_homologado#13278]
+Arguments: EXECUTOR_BROADCAST, [id=#10796]
+
+(51) PhotonShuffleExchangeSource
+Input [2]: [tipo_variante#13277, tipo_homologado#13278]
+Arguments: false
+
+(52) PhotonBroadcastHashJoin
+Left keys [1]: [tipo_txt#13357]
+Right keys [1]: [tipo_variante#13277]
+Join type: LeftOuter
+Join condition: None
+
+(53) PhotonProject
+Input [23]: [prioridad#13318, clave_loc#13310, cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, tipo_txt#13357, prioridad_original#13317, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, archivo_origen#13300, localidad_oficial#12523, localidad_por_nombre#13254, nivel_prioridad#13267, tipo_variante#13277, tipo_homologado#13278]
+Arguments: [CASE WHEN isnotnull(nivel_prioridad#13267) THEN prioridad#13318 END AS prioridad#13363, cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, prioridad_original#13317, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, archivo_origen#13300, nivel_prioridad#13267, coalesce(tipo_homologado#13278, tipo_txt#13357) AS tipo_incidente#13359, coalesce(localidad_oficial#12523, localidad_por_nombre#13254, CASE WHEN StartsWith(clave_loc#13310, FUERA) THEN Fuera de Bogotá END, Sin dato) AS localidad#13361, round(CASE WHEN (unidad_edad#13312 = AÑOS) THEN cast(edad#13311 as double) WHEN (unidad_edad#13312 = MESES) THEN (cast(edad#13311 as double) / 12.0) WHEN (unidad_edad#13312 = DIAS) THEN (cast(edad#13311 as double) / 365.0) WHEN (unidad_edad#13312 = HORAS) THEN 0.0 END, 2) AS edad_anios#13365, cast(fecha_evento#13307 as date) AS fecha#13367]
+
+(54) PhotonProject
+Input [21]: [prioridad#13363, cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, prioridad_original#13317, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, archivo_origen#13300, nivel_prioridad#13267, tipo_incidente#13359, localidad#13361, edad_anios#13365, fecha#13367]
+Arguments: [prioridad#13363, cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, prioridad_original#13317, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, archivo_origen#13300, nivel_prioridad#13267, tipo_incidente#13359, localidad#13361, edad_anios#13365, fecha#13367, ((fecha#13367 >= 2019-01-01) AND (fecha#13367 <= 2026-12-31)) AS fecha_valida#13369, year(fecha#13367) AS anio_evento#13371, month(fecha#13367) AS mes_evento#13373, hour(fecha_evento#13307, Some(Etc/UTC)) AS hora#13375]
+
+(55) PhotonProject
+Input [25]: [prioridad#13363, cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, prioridad_original#13317, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, archivo_origen#13300, nivel_prioridad#13267, tipo_incidente#13359, localidad#13361, edad_anios#13365, fecha#13367, fecha_valida#13369, anio_evento#13371, mes_evento#13373, hora#13375]
+Arguments: [prioridad#13363, cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, prioridad_original#13317, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, archivo_origen#13300, nivel_prioridad#13267, tipo_incidente#13359, localidad#13361, edad_anios#13365, fecha#13367, fecha_valida#13369, anio_evento#13371, mes_evento#13373, hora#13375, ... 1 more fields]
+
+(56) PhotonProject
+Input [26]: [prioridad#13363, cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, prioridad_original#13317, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, archivo_origen#13300, nivel_prioridad#13267, tipo_incidente#13359, localidad#13361, edad_anios#13365, fecha#13367, fecha_valida#13369, anio_evento#13371, mes_evento#13373, hora#13375, _sort_order0#13395]
+Arguments: [prioridad#13363, cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, prioridad_original#13317, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, archivo_origen#13300, nivel_prioridad#13267, tipo_incidente#13359, localidad#13361, edad_anios#13365, fecha#13367, fecha_valida#13369, anio_evento#13371, mes_evento#13373, hora#13375]
+
+(57) PhotonGroupingAgg
+Input [25]: [prioridad#13363, cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, prioridad_original#13317, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, archivo_origen#13300, nivel_prioridad#13267, tipo_incidente#13359, localidad#13361, edad_anios#13365, fecha#13367, fecha_valida#13369, anio_evento#13371, mes_evento#13373, hora#13375]
+Arguments: [prioridad#13363, cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, prioridad_original#13317, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, nivel_prioridad#13267, tipo_incidente#13359, localidad#13361, knownfloatingpointnormalized(normalizenanandzero(edad_anios#13365)) AS edad_anios#13365, fecha#13367, fecha_valida#13369, anio_evento#13371, mes_evento#13373, hora#13375], [partial_first(archivo_origen#13300, false) AS (first#13389, valueSet#13390)], [first#13387, valueSet#13388], [prioridad#13363, cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, prioridad_original#13317, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, nivel_prioridad#13267, tipo_incidente#13359, localidad#13361, edad_anios#13365, fecha#13367, fecha_valida#13369, anio_evento#13371, mes_evento#13373, hora#13375, first#13389, ... 1 more fields], false
+
+(58) PhotonShuffleExchangeSink
+Input [26]: [prioridad#13363, cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, prioridad_original#13317, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, nivel_prioridad#13267, tipo_incidente#13359, localidad#13361, edad_anios#13365, fecha#13367, fecha_valida#13369, anio_evento#13371, mes_evento#13373, hora#13375, first#13389, valueSet#13390]
+Arguments: hashpartitioning(prioridad#13363, cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, prioridad_original#13317, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, nivel_prioridad#13267, tipo_incidente#13359, localidad#13361, edad_anios#13365, fecha#13367, fecha_valida#13369, anio_evento#13371, mes_evento#13373, hora#13375, 8)
+
+(59) PhotonShuffleMapStage
+Input [26]: [prioridad#13363, cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, prioridad_original#13317, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, nivel_prioridad#13267, tipo_incidente#13359, localidad#13361, edad_anios#13365, fecha#13367, fecha_valida#13369, anio_evento#13371, mes_evento#13373, hora#13375, first#13389, valueSet#13390]
+Arguments: ENSURE_REQUIREMENTS, [id=#10855]
+
+(60) PhotonShuffleExchangeSource
+Input [26]: [prioridad#13363, cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, prioridad_original#13317, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, nivel_prioridad#13267, tipo_incidente#13359, localidad#13361, edad_anios#13365, fecha#13367, fecha_valida#13369, anio_evento#13371, mes_evento#13373, hora#13375, first#13389, valueSet#13390]
+Arguments: false
+
+(61) PhotonGroupingAgg
+Input [26]: [prioridad#13363, cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, prioridad_original#13317, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, nivel_prioridad#13267, tipo_incidente#13359, localidad#13361, edad_anios#13365, fecha#13367, fecha_valida#13369, anio_evento#13371, mes_evento#13373, hora#13375, first#13389, valueSet#13390]
+Arguments: [prioridad#13363, cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, prioridad_original#13317, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, nivel_prioridad#13267, tipo_incidente#13359, localidad#13361, edad_anios#13365, fecha#13367, fecha_valida#13369, anio_evento#13371, mes_evento#13373, hora#13375], [finalmerge_first(merge first#13389, valueSet#13390) AS first(archivo_origen)#13379], [first(archivo_origen)#13379], [prioridad#13363, cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, prioridad_original#13317, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, first(archivo_origen)#13379 AS archivo_origen#13380, nivel_prioridad#13267, tipo_incidente#13359, localidad#13361, edad_anios#13365, fecha#13367, fecha_valida#13369, anio_evento#13371, mes_evento#13373, hora#13375], true
+
+(62) PhotonColumnarToRow
+Input [25]: [prioridad#13363, cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, prioridad_original#13317, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, archivo_origen#13380, nivel_prioridad#13267, tipo_incidente#13359, localidad#13361, edad_anios#13365, fecha#13367, fecha_valida#13369, anio_evento#13371, mes_evento#13373, hora#13375]
+
+(63) PhotonResultStage
+Input [25]: [prioridad#13363, cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, prioridad_original#13317, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, archivo_origen#13380, nivel_prioridad#13267, tipo_incidente#13359, localidad#13361, edad_anios#13365, fecha#13367, fecha_valida#13369, anio_evento#13371, mes_evento#13373, hora#13375]
+
+(64) AdaptiveSparkPlan
+Output [25]: [prioridad#13363, cod_loc#13309, numero_incidente#13306, fecha_evento#13307, fecha_recepcion#13308, edad#13311, unidad_edad#13312, genero#13313, red#13314, tipo_incidente_original#13315, prioridad_original#13317, clasificacion_final#13319, anio#13302, mes#13303, periodo#13304, archivo_origen#13380, nivel_prioridad#13267, tipo_incidente#13359, localidad#13361, edad_anios#13365, fecha#13367, fecha_valida#13369, anio_evento#13371, mes_evento#13373, hora#13375]
+Arguments: isFinalPlan=false
+
+
+== Photon Explanation ==
+The query is fully supported by Photon.

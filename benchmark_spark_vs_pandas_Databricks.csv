@@ -1,0 +1,15 @@
+escenario,motor,filas_entrada,segundos,pico_memoria_mb,incremento_memoria_mb,nota,entorno,nucleos,ram_gb,nota_memoria
+12 meses,Spark,183250,8.59,559.2,0.7,,Databricks,4,15.3,En serverless la memoria medida es solo la del proceso Python del driver
+12 meses,pandas,183250,11.08,948.1,388.9,,Databricks,4,15.3,En serverless la memoria medida es solo la del proceso Python del driver
+24 meses,Spark,340528,11.01,645.8,-85.4,,Databricks,4,15.3,En serverless la memoria medida es solo la del proceso Python del driver
+24 meses,pandas,340528,19.21,1242.3,603.6,,Databricks,4,15.3,En serverless la memoria medida es solo la del proceso Python del driver
+48 meses,Spark,650272,17.02,795.3,-4.0,,Databricks,4,15.3,En serverless la memoria medida es solo la del proceso Python del driver
+48 meses,pandas,650272,36.27,1855.2,1141.5,,Databricks,4,15.3,En serverless la memoria medida es solo la del proceso Python del driver
+87 meses,Spark,1090754,25.62,877.1,-20.9,,Databricks,4,15.3,En serverless la memoria medida es solo la del proceso Python del driver
+87 meses,pandas,1090754,63.04,2616.6,1816.1,,Databricks,4,15.3,En serverless la memoria medida es solo la del proceso Python del driver
+87 meses x2,Spark,2181508,40.22,1253.2,-45.7,,Databricks,4,15.3,En serverless la memoria medida es solo la del proceso Python del driver
+87 meses x2,pandas,2181508,113.92,3925.2,2895.2,,Databricks,4,15.3,En serverless la memoria medida es solo la del proceso Python del driver
+87 meses x4,Spark,4363016,79.61,1352.9,-11.8,,Databricks,4,15.3,En serverless la memoria medida es solo la del proceso Python del driver
+87 meses x4,pandas,4363016,,,,no ejecutado (factor > MAX_FACTOR_PANDAS=2),Databricks,4,15.3,En serverless la memoria medida es solo la del proceso Python del driver
+87 meses x8,Spark,8726032,211.79,833.2,18.0,,Databricks,4,15.3,En serverless la memoria medida es solo la del proceso Python del driver
+87 meses x8,pandas,8726032,,,,no ejecutado (factor > MAX_FACTOR_PANDAS=2),Databricks,4,15.3,En serverless la memoria medida es solo la del proceso Python del driver
